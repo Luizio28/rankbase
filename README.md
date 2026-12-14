@@ -1,6 +1,7 @@
-# RankBase — Sistema Orientado a Objetos de Ligas, Ranks e Matchmaking
+# RankBase: Sistema de Ligas, Ranks e Matchmaking
 
-Plataforma web desenvolvida em **Java 21 + Spring Boot + H2 SQL + HTML/CSS/JS** para gerenciamento de ligas competitivas de qualquer jogo, com suporte a pontuação estilo ELO, ranks customizáveis, temporadas, equipes e resolução de partidas via interface ou API externa (inspirada no Fightcade).
+Plataforma web desenvolvida em **Java 21 + Spring Boot + H2 SQL + HTML/CSS/JS** para gerenciamento de ligas competitivas de qualquer jogo, com suporte a pontuação estilo ELO, ranks customizáveis, temporadas, equipes e resolução de partidas via interface.
+Inspirado em plataformas como Fightcade e FaceIt.
 
 ## Como Executar o Projeto
 
@@ -9,10 +10,10 @@ Plataforma web desenvolvida em **Java 21 + Spring Boot + H2 SQL + HTML/CSS/JS** 
 - **Apache Maven 3.9+**
 
 ### Passos para Execução
-1. Extraia o arquivo `rankbase-project.zip` e entre na pasta do projeto:
+1. Extraia o arquivo `rankbase-main.zip` e entre na pasta do projeto:
    ```bash
-   unzip rankbase-project.zip
-   cd rankbase
+   unzip rankbase-main.zip
+   cd <pasta-de-extracao>
    ```
 2. Compile e inicie a aplicação com Maven:
    ```bash
