@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankBase — Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="container auth-container">
+    <div class="card">
+      <h2>Entrar na Conta</h2>
+      <p class="muted">Acesse sua conta para participar de ligas, criar ligas, gerenciar equipes e usar o Match Resolver.</p>
+
+      <div id="login-aviso" class="alert" hidden></div>
+
+      <form id="form-login">
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" placeholder="seu@email.com" required />
+
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" placeholder="••••••••" required />
+
+        <button type="submit">Entrar</button>
+      </form>
+
+      <div class="auth-footer">
+        <span class="muted">Ainda não tem conta?</span>
+        <a href="registro.html">Registrar nova conta</a>
+      </div>
+
+      <div class="sub-box" style="margin-top: 1rem;">
+        <strong>Contas de teste:</strong>
+        <span class="muted">Admin: <code>admin@rankbase.com</code> / <code>1234</code></span>
+        <span class="muted">Staff: <code>staff@rankbase.com</code> / <code>1234</code></span>
+        <span class="muted">Player: <code>lucas@rankbase.com</code> / <code>1234</code></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const motivo = params.get("motivo");
+    const redirectTo = params.get("redirect") || "ligas.html";
+    if (motivo === "auth") {
+      const av = document.getElementById("login-aviso");
+      av.hidden = false;
+      av.textContent = "Faça login para continuar.";
+    }
+
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = await api("/api/usuarios/login", {
+        method: "POST",
+        body: JSON.stringify({
+          email: document.getElementById("login-email").value.trim(),
+          senha: document.getElementById("login-senha").value
+        })
+      });
+      setUsuarioLogado(user);
+      location.href = redirectTo;
+    });
+  </script>
+</body>
+</html>

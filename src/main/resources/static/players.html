@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankBase — Players</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">
+        <h2>Players da Plataforma</h2>
+      </div>
+      <div class="row-3" style="margin-bottom: 1rem;">
+        <input type="text" id="filtro-player-nome" placeholder="Filtrar por nome..." />
+        <select id="filtro-player-liga">
+          <option value="">Todas as ligas</option>
+        </select>
+        <select id="filtro-player-jogo">
+          <option value="">Todos os jogos</option>
+        </select>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Ligas</th>
+            <th>Jogos</th>
+            <th>Privacidade</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-players"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="players.js"></script>
+</body>
+</html>

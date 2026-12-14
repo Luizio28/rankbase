@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankBase — Admin de Contas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">
+        <h2>Buscar e Administrar Contas</h2>
+        <a class="btn secondary sm" href="admin.html">Voltar ao Painel</a>
+      </div>
+
+      <div class="inline-form" style="margin-bottom: 0.75rem;">
+        <input type="text" id="busca-conta-admin" placeholder="Buscar por nome ou e-mail..." style="flex: 1;" />
+        <select id="filtro-papel-admin">
+          <option value="">Todos os cargos</option>
+          <option value="USUARIO">USUARIO</option>
+          <option value="STAFF">STAFF</option>
+          <option value="ADMIN">ADMIN</option>
+        </select>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>E-mail</th>
+            <th>Cargo</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="admin-contas-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="admin-contas.js"></script>
+</body>
+</html>

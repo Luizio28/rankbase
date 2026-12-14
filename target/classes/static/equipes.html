@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankBase — Equipes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="container">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Criar Equipe</h2>
+        <form id="form-equipe">
+          <input type="text" id="equipe-nome" placeholder="Nome da Equipe" required />
+          <label>Membros (Ctrl para múltiplos):</label>
+          <select id="equipe-membros" multiple size="5" required></select>
+          <label class="checkbox-label" id="equipe-staff-flag-box" hidden>
+            <input type="checkbox" id="equipe-oficial-staff" />
+            Equipe oficial (aprovação imediata pela Staff/Admin)
+          </label>
+          <button type="submit">Criar Equipe</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Equipes Cadastradas</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Equipe</th>
+              <th>Membros</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="equipes-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="equipes.js"></script>
+</body>
+</html>

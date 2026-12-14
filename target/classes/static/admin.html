@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankBase — Staff & Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="container">
+    <div class="card">
+      <h2>Central Staff & Admin</h2>
+      <p class="muted">Escolha a área administrativa que deseja acessar. Cada gestão fica em sua própria página.</p>
+
+      <div class="grid-2" style="margin-top: 1rem;">
+        <div class="sub-box">
+          <h3>Contas e Permissões</h3>
+          <p class="muted">Busque contas por nome, e-mail ou cargo, altere papéis (ADMIN) e gerencie usuários.</p>
+          <div>
+            <a class="btn" href="admin-contas.html">Abrir Administração de Contas</a>
+          </div>
+        </div>
+
+        <div class="sub-box">
+          <h3>Ligas e Pontuações</h3>
+          <p class="muted">Busque ligas, edite configurações/visibilidade, remova ligas e ajuste pontos dos participantes.</p>
+          <div>
+            <a class="btn" href="admin-ligas.html">Abrir Administração de Ligas</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script>
+    exigirStaffOuAdmin();
+  </script>
+</body>
+</html>

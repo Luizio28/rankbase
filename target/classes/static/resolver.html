@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankBase — Match Resolver</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="container">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Selecionar Liga e Parear Partida</h2>
+        <form id="form-parear">
+          <label>Liga</label>
+          <select id="resolver-liga-select"></select>
+
+          <label>Competidor A</label>
+          <select id="parear-a"></select>
+
+          <label>Competidor B</label>
+          <select id="parear-b"></select>
+
+          <div class="inline-form">
+            <button type="submit">Parear Confronto</button>
+            <button type="button" id="btn-parear-auto" class="secondary">Pareamento Automático</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Regras da Liga Selecionada</h2>
+        <div id="resolver-liga-info" class="info-box"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Partidas da Liga</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Confronto</th>
+            <th>Status</th>
+            <th>Resolução</th>
+          </tr>
+        </thead>
+        <tbody id="partidas-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="resolver.js"></script>
+</body>
+</html>

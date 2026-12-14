@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankBase — Ligas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="container">
+    <div class="card">
+      <div class="card-header">
+        <h2>Ligas</h2>
+        <a class="btn" id="btn-ir-criar-liga" href="criar-liga.html">+ Criar Liga</a>
+      </div>
+
+      <div class="row-3" style="margin-bottom: 1rem;">
+        <input type="text" id="filtro-liga-nome" placeholder="Filtrar por nome da liga..." />
+        <select id="filtro-liga-jogo">
+          <option value="">Todos os jogos</option>
+        </select>
+        <input type="text" id="filtro-liga-participante" placeholder="Filtrar por participante..." />
+      </div>
+
+      <div id="lista-ligas-filtradas" class="stack"></div>
+    </div>
+
+    <div class="card" id="detalhe-liga-card" hidden>
+      <div class="card-header">
+        <h2 id="liga-selecionada-titulo">Classificação</h2>
+        <span id="liga-selecionada-badges"></span>
+      </div>
+      <div id="liga-selecionada-info" class="info-box"></div>
+
+      <div id="organizadores-box" class="sub-box" style="margin-bottom: 1rem;" hidden>
+        <strong>Organizadores da Liga (acesso aos registros de vitórias/derrotas e gestão)</strong>
+        <div id="lista-organizadores" class="chips"></div>
+        <form id="form-add-organizador" class="inline-form" hidden>
+          <select id="novo-organizador-select"></select>
+          <button type="submit" class="sm">Adicionar Organizador</button>
+        </form>
+      </div>
+
+      <h3>Entrar na Liga</h3>
+      <form id="form-inscricao" class="inline-form" style="margin-bottom: 1rem;">
+        <select id="inscricao-competidor-select" required></select>
+        <input type="text" id="inscricao-convite" placeholder="Código de convite (liga privada)" />
+        <button type="submit">Entrar na Liga</button>
+      </form>
+
+      <div id="temporada-acoes-box" class="sub-box" style="margin-bottom: 1rem;" hidden>
+        <strong>Temporada</strong>
+        <span id="temporada-status-texto" class="muted"></span>
+        <div>
+          <button type="button" id="btn-encerrar-temporada" class="warning sm">Encerrar Temporada</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Participante</th>
+            <th>Pontos</th>
+            <th>Rank</th>
+            <th>Partidas</th>
+            <th>V / E / D</th>
+            <th id="th-acoes-participante" hidden>Gestão</th>
+          </tr>
+        </thead>
+        <tbody id="classificacao-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="ligas.js"></script>
+</body>
+</html>

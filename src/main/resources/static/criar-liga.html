@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankBase — Criar Liga</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="container auth-container" style="max-width: 660px;">
+    <div class="card">
+      <div class="card-header">
+        <h2>Criar Nova Liga</h2>
+        <a class="btn secondary sm" href="ligas.html">Voltar para Ligas</a>
+      </div>
+
+      <form id="form-liga">
+        <label>Nome da Liga</label>
+        <input type="text" id="liga-nome" placeholder="Ex: Liga Regional de Xadrez" required />
+
+        <label>Jogo</label>
+        <input type="text" id="liga-jogo" placeholder="Ex: Xadrez, Street Fighter 6" required />
+
+        <div class="row">
+          <div>
+            <label>Visibilidade</label>
+            <select id="liga-visibilidade">
+              <option value="PUBLICA">Pública</option>
+              <option value="PRIVADA">Privada (Com Convite)</option>
+            </select>
+          </div>
+          <div>
+            <label>Formato de Participante</label>
+            <select id="liga-participante">
+              <option value="SOLO">Individual (Solo)</option>
+              <option value="EQUIPE">Por Equipes</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="liga-convite-box" class="sub-box" hidden>
+          <label>Código de Convite (gerado automaticamente se vazio)</label>
+          <input type="text" id="liga-codigo-convite" placeholder="Ex: VIP2026" />
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Sistema de Pontos</label>
+            <select id="liga-calculo">
+              <option value="ELO">ELO</option>
+              <option value="PONTOS_FIXOS">Pontos Fixos (+50 / -25)</option>
+            </select>
+          </div>
+          <div>
+            <label>Pontos Iniciais</label>
+            <input type="number" id="liga-pontos-iniciais" value="1000" min="0" required />
+          </div>
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="liga-usar-ranks" />
+          Ativar Sistema de Ranks
+        </label>
+
+        <div id="config-ranks-box" class="sub-box" hidden>
+          <div class="row">
+            <div>
+              <label>Partidas Mínimas p/ Rank</label>
+              <input type="number" id="liga-min-partidas" value="3" min="0" />
+            </div>
+            <div>
+              <label>Rank Inicial</label>
+              <input type="text" id="liga-rank-inicial" value="Desconhecido" />
+            </div>
+          </div>
+          <label>Modo de Promoção</label>
+          <select id="liga-modo-promocao">
+            <option value="AUTOMATICA">Automática (após cada partida)</option>
+            <option value="TEMPORADA">Por Temporada</option>
+          </select>
+          <label>Faixas (Nome:Pontos separados por vírgula)</label>
+          <input type="text" id="liga-faixas" value="Rank E:0, Rank D:950, Rank C:1050, Rank B:1200, Rank A:1400" />
+        </div>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="liga-usar-temporadas" />
+          Ativar Temporadas
+        </label>
+
+        <div id="config-temporadas-box" class="sub-box" hidden>
+          <label>Duração da Temporada (dias)</label>
+          <input type="number" id="liga-dias-temporada" value="30" min="1" />
+        </div>
+
+        <button type="submit">Criar Liga</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="criar-liga.js"></script>
+</body>
+</html>

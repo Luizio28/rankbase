@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankBase — Início</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="pill">Sobre o RankBase</span>
+        <h2>Plataforma centrada em ligas, pontuação e histórico competitivo</h2>
+        <p class="muted">No RankBase, as ligas são o ponto central: cada liga define jogo, formato (solo ou equipe), cálculo de pontos (ELO ou fixo), faixas de rank e temporadas, mantendo pontuação e histórico de vitórias/derrotas salvos por liga.</p>
+      </div>
+      <div class="hero-actions" id="hero-actions">
+        <a class="btn" href="ligas.html">Explorar Ligas</a>
+        <a class="btn secondary" href="players.html">Ver Players</a>
+      </div>
+    </section>
+
+    <div class="grid-3" style="margin-bottom: 1rem;">
+      <div class="card stat-card">
+        <span class="muted">Players Cadastrados</span>
+        <strong id="stat-players" class="stat-number">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="muted">Ligas Ativas</span>
+        <strong id="stat-ligas" class="stat-number">0</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="muted">Jogos Atendidos</span>
+        <strong id="stat-jogos" class="stat-number">0</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Jogos Atendidos nas Ligas</h2>
+      <div id="lista-jogos-home" class="chips"></div>
+    </div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script>
+    async function initIndex() {
+      const [usuarios, ligas] = await Promise.all([
+        api("/api/usuarios"),
+        api("/api/ligas")
+      ]);
+      const jogosUnicos = Array.from(new Set(ligas.map(l => l.jogo).filter(Boolean)));
+
+      document.getElementById("stat-players").textContent = usuarios.length;
+      document.getElementById("stat-ligas").textContent = ligas.length;
+      document.getElementById("stat-jogos").textContent = jogosUnicos.length;
+
+      const jogosBox = document.getElementById("lista-jogos-home");
+      jogosBox.innerHTML = jogosUnicos.length
+        ? jogosUnicos.map(j => `<a class="chip" href="ligas.html?jogo=${encodeURIComponent(j)}">${j}</a>`).join("")
+        : `<span class="muted">Nenhum jogo cadastrado ainda.</span>`;
+    }
+    initIndex();
+  </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankBase — Perfil do Jogador</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="container">
+    <div class="card" id="jogador-header-card">
+      <div class="card-header">
+        <div>
+          <h2 id="jogador-nome">Carregando...</h2>
+          <div id="jogador-meta" class="muted"></div>
+        </div>
+        <div id="jogador-privacidade-box" hidden>
+          <label class="checkbox-label">
+            <input type="checkbox" id="toggle-perfil-privado" />
+            Privatizar meu perfil
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="jogador-privado-aviso" class="alert" hidden>
+      Este jogador optou por manter o perfil privado. Pontos, estatísticas e histórico detalhado estão ocultos.
+    </div>
+
+    <div id="jogador-ligas-container" class="stack"></div>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="jogador.js"></script>
+</body>
+</html>
